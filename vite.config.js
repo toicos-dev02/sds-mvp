@@ -5,6 +5,7 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  base: "/sds-mvp/",
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src')

@@ -8,7 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "type": "module",
   "repository": {
@@ -20,7 +22,7 @@
   "bugs": {
     "url": "https://github.com/toicos-dev02/sds-mvp/issues"
   },
-  "homepage": "https://github.com/toicos-dev02/sds-mvp#readme",
+  "homepage": "https://toicos-dev02.github.io/sds-mvp",
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
     "axios": "^1.13.2",
