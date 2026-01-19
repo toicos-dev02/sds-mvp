@@ -41,7 +41,7 @@ const SelectPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 p-8 text-slate-900 font-sans">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <header className="mb-10">
           <h1 className="text-2xl font-bold mb-2 text-slate-800">단지 관리 포털</h1>
           <p className="text-slate-500 text-sm">운영 중인 아파트 단지를 지역별로 검색하고 관리하세요.</p>
@@ -56,7 +56,9 @@ const SelectPage = () => {
             >
               <span className="font-medium truncate">
                 {!appliedSelected.sido ? "지역 선택" : 
-                `${appliedSelected.sido} ${appliedSelected.sgg !== "전체" ? appliedSelected.sgg : ''}`}
+                  `${appliedSelected.sido} 
+                  ${appliedSelected.sgg && appliedSelected.sgg !== "전체" ? appliedSelected.sgg : ''} 
+                  ${appliedSelected.road && appliedSelected.road !== "전체" ? appliedSelected.road : ''}`.trim()}
               </span>
               <span>{isOpen ? '▲' : '▼'}</span>
             </button>
@@ -78,7 +80,7 @@ const SelectPage = () => {
 
           {/* 3단 드롭다운 */}
           {isOpen && (
-            <div className="absolute top-full left-0 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex flex-col h-[400px] overflow-hidden text-sm">
+            <div className="absolute top-full left-0 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 flex flex-col h-100 overflow-hidden text-sm">
               <div className="flex flex-1 overflow-hidden">
                 <article className='flex-1 p-2 border-r border-r-gray-100 flex flex-col'>
                   <p className='p-2 mb-1 text-blue-600 font-bold border-b border-blue-50'>시/도</p>
@@ -144,7 +146,7 @@ const SelectPage = () => {
         </div>
 
         {/* 결과 리스트 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6 pb-20">
           {filtered.map(apt => (
             <LinkCard 
               key={apt.id} 
@@ -154,7 +156,7 @@ const SelectPage = () => {
             />
           ))}
           {filtered.length === 0 && (
-            <div className="col-span-2 text-center py-20 bg-white rounded-3xl border border-dashed border-slate-200">
+            <div className="md:col-span-2 xl:col-span-3 text-center py-20 bg-white rounded-3xl border border-dashed border-slate-200">
               <p className="text-slate-400 font-medium text-lg">조건에 맞는 단지가 없습니다.</p>
               <button onClick={handleReset} className="mt-2 text-blue-500 underline text-sm">필터 초기화하기</button>
             </div>
