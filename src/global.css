@@ -1,0 +1,15 @@
+@import "pretendard/dist/web/static/pretendard.css";
+@import "tailwindcss";
+
+@theme {
+  --color-toicos-green: #8ec227;
+  --color-toicos-navy: #182a87;
+  --color-toicos-light-gray: #f1f1f1;
+  --text-h2: 48px;
+  --text-h3: 30px;
+  --text-h4: 22px;
+}
+
+body {
+  font-family: "Pretendard English", Pretendard, sans-serif;
+}
